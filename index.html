@@ -688,6 +688,56 @@
         </div>
     </section>
 
+    <!-- ==================== TERMS & CONDITIONS MODAL (PRE-PAYMENT) ==================== -->
+    <div id="terms-modal" onclick="if (event.target === this) closeTermsModal()" class="fixed inset-0 z-50 hidden bg-espresso-900/70 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-xl w-full max-h-[90vh] flex flex-col shadow-2xl border border-cream-200 relative overflow-hidden">
+            <!-- Header -->
+            <div class="p-6 sm:px-8 sm:pt-7 pb-4 border-b border-cream-200 flex items-start justify-between gap-4">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-terracotta-600">Antes de continuar al pago</span>
+                    <h3 class="font-serif text-2xl font-bold text-espresso-900 mt-1">Términos y Condiciones</h3>
+                    <p id="terms-plan-summary" class="text-xs sm:text-sm text-stone-500 mt-1"></p>
+                </div>
+                <button type="button" onclick="closeTermsModal()" aria-label="Cerrar ventana" class="p-2 rounded-full bg-cream-100 hover:bg-cream-200 text-stone-600 shrink-0">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- Scrollable Terms Body -->
+            <div class="p-6 sm:px-8 overflow-y-auto space-y-3 text-xs sm:text-sm text-stone-700 leading-relaxed">
+                <ul class="space-y-2.5 list-disc pl-5">
+                    <li><strong>Vigencia (clases 1:1):</strong> Todas las clases individuales (sueltas o en pack) tienen una validez de <strong>90 días corridos</strong> a partir de la fecha de compra.</li>
+                    <li><strong>Cancelación y reprogramación (1:1):</strong> Para reprogramar una clase individual sin perderla, debés avisar con al menos <strong>24 horas de anticipación</strong>. Sin ese aviso previo, la clase se considera dada.</li>
+                    <li><strong>Clases grupales:</strong> Solo pueden ser reprogramadas por la profesora si <strong>ningún estudiante</strong> del grupo puede asistir y se notifica con al menos <strong>48 horas de anticipación</strong>. Si un estudiante falta de manera individual, la clase se dicta normalmente y se le comparten los materiales vistos.</li>
+                    <li><strong>Cancelación por parte de la profesora:</strong> Si la profesora debiera cancelar una clase de forma unilateral, se reprogramará sin costo adicional y sin afectar la vigencia del plan.</li>
+                    <li><strong>Puntualidad:</strong> La tolerancia máxima de espera en la videollamada es de <strong>15 minutos</strong>. Pasado ese tiempo sin aviso, la clase se dará por perdida. Las llegadas tarde no extienden el horario de finalización.</li>
+                    <li><strong>Política de reembolsos:</strong> No se realizan devoluciones de dinero bajo ninguna circunstancia, salvo en caso de que la profesora se vea incapacitada para dictar las clases contratadas; en ese supuesto, el monto correspondiente será transferido a una cuenta bancaria del estudiante.</li>
+                    <li><strong>Uso personal y requisitos técnicos:</strong> Los planes son personales e intransferibles. Es responsabilidad del estudiante contar con conexión estable y micrófono funcional (si ocurriera un corte del lado de la profesora, el tiempo se recupera). Los horarios se coordinan en hora de Uruguay (UTC-3), salvo acuerdo previo.</li>
+                </ul>
+            </div>
+
+            <!-- Footer with Checkbox & Proceed Button -->
+            <div class="p-6 sm:px-8 pt-4 bg-cream-50 border-t border-cream-200 space-y-4">
+                <label class="flex items-start gap-3 cursor-pointer select-none">
+                    <input type="checkbox" id="terms-checkbox" onchange="toggleTermsProceedButton()" class="mt-0.5 w-4 h-4 rounded accent-terracotta-600 cursor-pointer shrink-0">
+                    <span class="text-xs sm:text-sm text-espresso-900 font-medium">
+                        Leí y acepto los términos y condiciones de las clases.
+                    </span>
+                </label>
+
+                <div class="flex flex-col-reverse sm:flex-row items-center justify-end gap-2.5">
+                    <button type="button" onclick="closeTermsModal()" class="w-full sm:w-auto px-5 py-3 rounded-xl bg-white hover:bg-cream-100 border border-cream-200 text-stone-600 text-xs sm:text-sm font-semibold transition-colors">
+                        Cancelar
+                    </button>
+                    <a id="terms-proceed-btn" href="#" target="_blank" rel="noopener noreferrer" aria-disabled="true" onclick="handleTermsProceedClick(event)" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-terracotta-600 hover:bg-terracotta-700 text-white text-xs sm:text-sm font-semibold transition-all shadow-sm flex items-center justify-center gap-2 opacity-50 pointer-events-none">
+                        <span>Continuar a Mercado Pago</span>
+                        <i data-lucide="external-link" class="w-4 h-4"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    
     <!-- ==================== PRECIOS Y AGENDA (2 PASOS CON MERCADO PAGO ACTIVO) ==================== -->
     <section id="schedule-pricing" class="py-20 bg-cream-50 border-y border-cream-200 scroll-mt-16">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -1073,6 +1123,64 @@
         function closeMaterialPreview() {
             document.getElementById('material-modal').classList.add('hidden');
         }
+        // ==================== TERMS & CONDITIONS PRE-PAYMENT MODAL ====================
+        let pendingPaymentUrl = "";
+
+        document.querySelectorAll('#schedule-pricing a[href*="mpago.la"], #schedule-pricing a[href*="mercadopago"]').forEach(link => {
+            link.addEventListener('click', (event) => {
+                event.preventDefault();
+                const divs = link.querySelectorAll('div');
+                const planTitle = divs[1] ? divs[1].textContent.trim() : 'Plan seleccionado';
+                const planPrice = divs[2] ? divs[2].textContent.trim() : '';
+                openTermsModal(link.href, planPrice ? `${planTitle} — ${planPrice}` : planTitle);
+            });
+        });
+
+        function openTermsModal(paymentUrl, planLabel) {
+            pendingPaymentUrl = paymentUrl;
+            const checkbox = document.getElementById('terms-checkbox');
+            const proceedBtn = document.getElementById('terms-proceed-btn');
+            const summary = document.getElementById('terms-plan-summary');
+
+            summary.textContent = planLabel ? `Plan seleccionado: ${planLabel}` : '';
+            checkbox.checked = false;
+            proceedBtn.href = paymentUrl;
+            toggleTermsProceedButton();
+
+            document.getElementById('terms-modal').classList.remove('hidden');
+            document.body.classList.add('overflow-hidden');
+        }
+
+        function closeTermsModal() {
+            document.getElementById('terms-modal').classList.add('hidden');
+            document.body.classList.remove('overflow-hidden');
+        }
+
+        function toggleTermsProceedButton() {
+            const checked = document.getElementById('terms-checkbox').checked;
+            const proceedBtn = document.getElementById('terms-proceed-btn');
+            if (checked) {
+                proceedBtn.classList.remove('opacity-50', 'pointer-events-none');
+                proceedBtn.setAttribute('aria-disabled', 'false');
+            } else {
+                proceedBtn.classList.add('opacity-50', 'pointer-events-none');
+                proceedBtn.setAttribute('aria-disabled', 'true');
+            }
+        }
+
+        function handleTermsProceedClick(event) {
+            if (!document.getElementById('terms-checkbox').checked || !pendingPaymentUrl) {
+                event.preventDefault();
+                return;
+            }
+            setTimeout(closeTermsModal, 150);
+        }
+
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape') {
+                closeTermsModal();
+            }
+        });
     </script>
 </body>
 </html>
