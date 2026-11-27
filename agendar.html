@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pago confirmado — Agendá tu clase | English with Ceci</title>
+    <link rel="icon" type="image/jpeg" href="logo.jpg">
+    <meta name="robots" content="noindex, nofollow">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        serif: ['"Fraunces"', 'serif'],
+                    },
+                    colors: {
+                        cream: { 50: '#FDFBF7', 100: '#F9F5EC', 200: '#F1E9D8' },
+                        espresso: { 800: '#2A211C', 900: '#1B1512' },
+                        terracotta: { 500: '#D4623F', 600: '#BE4E2B', 700: '#9E3E20' },
+                        sage: { 50: '#F2F7F4', 100: '#E1EDE6', 600: '#3D6B58', 700: '#2E5343' }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-cream-50 text-espresso-900 font-sans antialiased min-h-screen flex flex-col justify-between">
+
+    <!-- Header minimalista -->
+    <header class="border-b border-cream-200 bg-cream-50/90">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 h-20 flex items-center justify-between">
+            <a href="index.html" class="flex items-center gap-3 group">
+                <img src="logo.jpg" alt="English with Ceci" class="w-12 h-12 rounded-xl object-cover shadow-sm border border-cream-200">
+                <div>
+                    <span class="font-serif font-semibold text-lg text-espresso-900 block leading-none">English with Ceci</span>
+                    <span class="text-[11px] text-stone-500 font-medium tracking-wide uppercase">Clases de inglés online</span>
+                </div>
+            </a>
+            <a href="index.html" class="text-xs font-semibold text-stone-500 hover:text-terracotta-600 transition-colors flex items-center gap-1">
+                <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
+                <span>Volver al inicio</span>
+            </a>
+        </div>
+    </header>
+
+    <!-- Contenido principal -->
+    <main class="max-w-3xl mx-auto px-4 sm:px-6 py-12 sm:py-16 w-full space-y-6">
+
+        <!-- Estado 1: Pago confirmado + Paso de agenda -->
+        <section id="step-booking" class="bg-white rounded-3xl border border-cream-200 shadow-sm p-7 sm:p-10 text-center space-y-6">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-sage-100 text-sage-700 text-xs sm:text-sm font-semibold">
+                <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+                <span>¡Pago confirmado con éxito!</span>
+            </div>
+
+            <div class="space-y-3 max-w-xl mx-auto">
+                <h1 class="font-serif text-3xl sm:text-4xl font-bold text-espresso-900 leading-tight">
+                    ¡Gracias por sumarte! Ahora elegí tus horarios
+                </h1>
+                <p class="text-stone-600 text-sm sm:text-base leading-relaxed">
+                    Tu pago en Mercado Pago ya quedó registrado. Hacé clic en el botón de abajo para abrir mi calendario y reservar el día y la hora que mejor te queden.
+                </p>
+            </div>
+
+            <div class="pt-2 flex flex-col items-center gap-3">
+                <a href="https://calendar.app.google/LxL8zCdiqGJmaNNe6"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   onclick="showPostBookingHint()"
+                   class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-terracotta-600 hover:bg-terracotta-700 text-white font-semibold text-base shadow-md transition-all flex items-center justify-center gap-2.5">
+                    <i data-lucide="calendar-check" class="w-5 h-5"></i>
+                    <span>Abrir calendario y elegir horario</span>
+                    <i data-lucide="external-link" class="w-4 h-4 opacity-80"></i>
+                </a>
+
+                <button type="button"
+                        id="btn-confirm-booked"
+                        onclick="showFinalConfirmation()"
+                        class="text-xs sm:text-sm font-semibold text-sage-700 hover:text-terracotta-600 underline underline-offset-4 pt-2 transition-colors">
+                    Ya elegí mi horario en el calendario →
+                </button>
+            </div>
+
+            <!-- Nota opcional: si querés incrustar el calendario aquí mismo, pegá el <iframe> de Google Calendar debajo de esta línea -->
+        </section>
+
+        <!-- Estado 2: Mensaje post-agenda (aparece al confirmar que ya agendó) -->
+        <section id="step-confirmed" class="hidden bg-sage-50 rounded-3xl border-2 border-sage-600/30 p-7 sm:p-10 text-center space-y-5">
+            <div class="w-14 h-14 rounded-2xl bg-sage-600 text-white flex items-center justify-center mx-auto shadow-sm">
+                <i data-lucide="sparkles" class="w-7 h-7"></i>
+            </div>
+            <div class="space-y-2.5 max-w-lg mx-auto">
+                <h2 class="font-serif text-2xl sm:text-3xl font-bold text-espresso-900">
+                    ¡Listo, ya quedó todo agendado!
+                </h2>
+                <p class="text-stone-700 text-sm sm:text-base leading-relaxed">
+                    Te va a llegar un correo automático con el resumen de tu reserva. Además, <strong>en las próximas horas me voy a estar contactando con vos</strong> por WhatsApp o email para darte la bienvenida y enviarte todo lo necesario para nuestra primera clase.
+                </p>
+            </div>
+
+            <div class="pt-3 flex flex-col sm:flex-row items-center justify-center gap-3">
+                <a href="https://wa.me/59898579839?text=Hola%20Ceci!%20Ya%20hice%20el%20pago%20y%20agend%C3%A9%20mi%20horario%20en%20el%20calendario."
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="w-full sm:w-auto px-6 py-3 rounded-xl bg-espresso-900 hover:bg-terracotta-600 text-white text-xs sm:text-sm font-semibold transition-colors flex items-center justify-center gap-2">
+                    <i data-lucide="message-circle" class="w-4 h-4"></i>
+                    <span>Escribirme por WhatsApp (opcional)</span>
+                </a>
+                <a href="index.html"
+                   class="w-full sm:w-auto px-6 py-3 rounded-xl bg-white hover:bg-cream-100 text-espresso-900 border border-cream-200 text-xs sm:text-sm font-semibold transition-colors">
+                    Volver a la página principal
+                </a>
+            </div>
+        </section>
+
+        <!-- Aviso de respaldo -->
+        <p class="text-center text-xs text-stone-500">
+            ¿Tuviste algún inconveniente con el calendario? Escribime a
+            <a href="mailto:ceciliaroccogr@gmail.com" class="underline hover:text-terracotta-600">ceciliaroccogr@gmail.com</a>
+            y coordinamos el horario juntas.
+        </p>
+
+    </main>
+
+    <footer class="py-6 text-center text-xs text-stone-400 border-t border-cream-200">
+        © 2026 English with Ceci • Montevideo, Uruguay
+    </footer>
+
+    <script>
+        lucide.createIcons();
+
+        function showPostBookingHint() {
+            const btn = document.getElementById('btn-confirm-booked');
+            btn.className = "mt-2 px-6 py-3 rounded-xl bg-sage-100 hover:bg-sage-600 hover:text-white text-sage-700 text-xs sm:text-sm font-semibold transition-colors";
+            btn.textContent = "✓ Ya confirmé mi horario en Google Calendar";
+        }
+
+        function showFinalConfirmation() {
+            document.getElementById('step-booking').classList.add('hidden');
+            const confirmed = document.getElementById('step-confirmed');
+            confirmed.classList.remove('hidden');
+            confirmed.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+    </script>
+</body>
+</html>
