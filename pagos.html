@@ -119,4 +119,49 @@
                 <p class="text-stone-600 text-sm mb-4">
                     Al finalizar el pago vas a ser redirigido automáticamente al calendario. Si cerraste la ventana o ya abonaste, también podés entrar desde acá:
                 </p>
-                <a href="
+                <a href="https://calendar.app.google/LxL8zCdiqGJmaNNe6" target="_blank" rel="noopener noreferrer" class="w-full px-5 py-4 rounded-xl bg-terracotta-600 hover:bg-terracotta-700 text-white font-semibold text-base transition-all shadow-sm flex items-center justify-center gap-2">
+                    <i data-lucide="calendar-check" class="w-5 h-5"></i>
+                    <span>Abrir Agenda y Reservar</span>
+                    <i data-lucide="external-link" class="w-4 h-4 opacity-80"></i>
+                </a>
+            </div>
+        </div>
+
+        <!-- Aviso de ayuda -->
+        <p class="text-center text-xs text-stone-500">
+            ¿Tenés alguna duda antes de abonar? Escribime por
+            <a href="https://wa.me/59898579839?text=Hola%20Ceci!%20Tengo%20una%20consulta%20sobre%20los%20planes%20de%20pago." target="_blank" rel="noopener noreferrer" class="underline hover:text-terracotta-600">WhatsApp</a>
+            o a
+            <a href="mailto:ceciliaroccogr@gmail.com" class="underline hover:text-terracotta-600">ceciliaroccogr@gmail.com</a>.
+        </p>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="py-6 text-center text-xs text-stone-500 border-t border-cream-200 px-4">
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-3">
+            <span>© 2026 English with Ceci • Montevideo, Uruguay 🇺🇾</span>
+            <span class="hidden sm:inline text-stone-300">|</span>
+            <a href="https://www.instagram.com/english.with.ceci/" target="_blank" rel="noopener noreferrer" class="hover:text-terracotta-600 transition-colors">@english.with.ceci</a>
+        </div>
+    </footer>
+
+    <!-- ==================== TERMS & CONDITIONS MODAL (PRE-PAYMENT) ==================== -->
+    <div id="terms-modal" onclick="if (event.target === this) closeTermsModal()" class="fixed inset-0 z-50 hidden bg-espresso-900/70 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-xl w-full max-h-[90vh] flex flex-col shadow-2xl border border-cream-200 relative overflow-hidden">
+            <!-- Header -->
+            <div class="p-6 sm:px-8 sm:pt-7 pb-4 border-b border-cream-200 flex items-start justify-between gap-4">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-terracotta-600">Antes de continuar al pago</span>
+                    <h3 class="font-serif text-2xl font-bold text-espresso-900 mt-1">Términos y Condiciones</h3>
+                    <p id="terms-plan-summary" class="text-xs sm:text-sm text-stone-500 mt-1"></p>
+                </div>
+                <button type="button" onclick="closeTermsModal()" aria-label="Cerrar ventana" class="p-2 rounded-full bg-cream-100 hover:bg-cream-200 text-stone-600 shrink-0">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- Scrollable Terms Body -->
+            <div class="p-6 sm:px-8 overflow-y-auto space-y-3 text-xs sm:text-sm text-stone-700 leading-relaxed">
+                <ul class="space-y-2.5 list-disc pl-5">
+                    <li><strong>Vigencia (clases 1:1):</strong> Todas las clases individuales (sueltas o en pack) tienen una validez de <strong>90 días corridos</strong> a partir de la fecha de compra
