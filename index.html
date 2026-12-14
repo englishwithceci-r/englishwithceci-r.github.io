@@ -745,7 +745,7 @@
         </div>
     </div>
     
-    <!-- ==================== PRECIOS Y AGENDA (2 PASOS CON MERCADO PAGO ACTIVO) ==================== -->
+   <!-- ==================== CONSULTÁ PRECIOS Y CHARLA INICIAL ==================== -->
     <section id="schedule-pricing" class="py-20 bg-cream-50 border-y border-cream-200 scroll-mt-16">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center max-w-2xl mx-auto mb-14">
@@ -754,7 +754,7 @@
                     Inversión y Agenda
                 </h2>
                 <p class="text-stone-600 mt-3 text-base sm:text-lg">
-                    Elegí cómo querés empezar. Podés agendar una charla gratuita para conocernos, o si ya sabés qué plan querés, realizar el pago y reservar tus horarios.
+                    Elegí cómo querés empezar: podés agendar una charla inicial gratuita para conocernos o escribirme directamente para consultar los valores de cada modalidad.
                 </p>
             </div>
 
@@ -767,7 +767,7 @@
                             <i data-lucide="coffee" class="w-7 h-7"></i>
                         </div>
                         <h3 class="font-serif text-2xl sm:text-3xl font-bold text-espresso-900 mb-4">
-                            Charla inicial gratuita (20 min)
+                            Charla Inicial Gratuita (20 min)
                         </h3>
                         <p class="text-stone-600 mb-8 leading-relaxed">
                             En este encuentro nos conocemos, charlamos sobre tus objetivos, evaluamos tu nivel de forma relajada y armamos un plan a tu medida. 
@@ -781,67 +781,43 @@
                     </div>
                 </div>
 
-                <!-- Columna Derecha: Pagos y Agenda -->
-                <div class="bg-white rounded-3xl p-8 sm:p-10 border border-cream-200 shadow-sm">
-                    <h3 class="font-serif text-2xl font-bold text-espresso-900 mb-6">
-                        Clases Individuales y Grupales
-                    </h3>
-                    
-                    <div class="space-y-8">
-                        <!-- Paso 1: Pagar -->
-                        <div>
-                            <div class="flex items-center gap-3 mb-4">
-                                <span class="flex items-center justify-center w-7 h-7 rounded-full bg-terracotta-100 text-terracotta-700 font-bold text-sm">1</span>
-                                <h4 class="font-bold text-lg text-espresso-900">Aboná tu plan</h4>
-                            </div>
-                            
-                            <p class="text-stone-500 text-sm mb-4">Seleccioná tu plan para pagar de forma segura a través de Mercado Pago:</p>
-                            
-                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                                <!-- 1:1 -->
-                                <a href="https://mpago.la/16WdqM2" target="_blank" rel="noopener noreferrer" class="p-4 rounded-xl border border-cream-200 hover:border-terracotta-500 transition-colors group bg-cream-50 hover:bg-white">
-                                    <div class="text-[10px] font-bold text-stone-400 uppercase tracking-wider mb-1">Clases 1:1</div>
-                                    <div class="font-semibold text-espresso-900 text-sm">Clase Suelta</div>
-                                    <div class="text-terracotta-600 font-bold mt-1">$600 UYU</div>
-                                </a>
-                                <a href="https://mpago.la/2RgcRPT" target="_blank" rel="noopener noreferrer" class="p-4 rounded-xl border border-cream-200 hover:border-terracotta-500 transition-colors group bg-cream-50 hover:bg-white">
-                                    <div class="text-[10px] font-bold text-stone-400 uppercase tracking-wider mb-1">Clases 1:1</div>
-                                    <div class="font-semibold text-espresso-900 text-sm">Pack 4 Clases</div>
-                                    <div class="text-terracotta-600 font-bold mt-1">$2.100 UYU</div>
-                                </a>
-                                <a href="https://mpago.la/2mMcXeT" target="_blank" rel="noopener noreferrer" class="p-4 rounded-xl border border-cream-200 hover:border-terracotta-500 transition-colors group bg-cream-50 hover:bg-white sm:col-span-2">
-                                    <div class="text-[10px] font-bold text-stone-400 uppercase tracking-wider mb-1">Clases 1:1</div>
-                                    <div class="font-semibold text-espresso-900 text-sm">Pack 8 Clases</div>
-                                    <div class="text-terracotta-600 font-bold mt-1">$4.000 UYU</div>
-                                </a>
-                                <!-- Grupales -->
-                                <a href="https://mpago.la/2vi2Vpg" target="_blank" rel="noopener noreferrer" class="p-4 rounded-xl border border-cream-200 hover:border-sage-500 transition-colors group bg-sage-50 hover:bg-white">
-                                    <div class="text-[10px] font-bold text-sage-600 uppercase tracking-wider mb-1">Grupales (2x sem)</div>
-                                    <div class="font-semibold text-espresso-900 text-sm">Cuota Mensual</div>
-                                    <div class="text-sage-700 font-bold mt-1">$3.000 UYU</div>
-                                </a>
-                                <a href="https://mpago.la/2pYqANh" target="_blank" rel="noopener noreferrer" class="p-4 rounded-xl border border-cream-200 hover:border-sage-500 transition-colors group bg-sage-50 hover:bg-white">
-                                    <div class="text-[10px] font-bold text-sage-600 uppercase tracking-wider mb-1">Grupales (2x sem)</div>
-                                    <div class="font-semibold text-espresso-900 text-sm">3 meses </div>
-                                    <div class="text-sage-700 font-bold mt-1">$8.000 UYU</div>
-                                </a>
-                            </div>
+                <!-- Columna Derecha: Consultá precios -->
+                <div class="bg-white rounded-3xl p-8 sm:p-10 border border-cream-200 shadow-sm flex flex-col justify-between relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-terracotta-500/10 rounded-full blur-3xl pointer-events-none"></div>
+                    <div class="relative z-10">
+                        <div class="w-14 h-14 rounded-2xl bg-terracotta-500/10 text-terracotta-600 flex items-center justify-center mb-6">
+                            <i data-lucide="sparkles" class="w-7 h-7"></i>
                         </div>
+                        <h3 class="font-serif text-2xl sm:text-3xl font-bold text-espresso-900 mb-3">
+                            Consultá precios
+                        </h3>
+                        <p class="text-stone-600 text-sm sm:text-base leading-relaxed mb-6">
+                            Cuento con opciones flexibles para que elijas lo que mejor se adapte a tu ritmo. Escribime contándome qué modalidad te interesa y te paso los valores actualizados junto con el enlace de inscripción:
+                        </p>
 
-                        <!-- Paso 2: Agendar -->
-                        <div class="pt-6 border-t border-cream-100">
-                            <div class="flex items-center gap-3 mb-4">
-                                <span class="flex items-center justify-center w-7 h-7 rounded-full bg-terracotta-100 text-terracotta-700 font-bold text-sm">2</span>
-                                <h4 class="font-bold text-lg text-espresso-900">Agendá tus horarios</h4>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-8">
+                            <div class="p-4 rounded-xl border border-cream-200 bg-cream-50">
+                                <div class="text-[10px] font-bold text-terracotta-600 uppercase tracking-wider mb-1">Modalidad 1:1</div>
+                                <div class="font-semibold text-espresso-900 text-sm">Clases Individuales</div>
+                                <p class="text-xs text-stone-500 mt-1">Clase suelta, pack de 4 o pack de 8 clases.</p>
                             </div>
-                            <p class="text-stone-600 text-sm mb-4">
-                                Una vez realizado el pago, hacé clic en el botón para elegir los horarios de tus clases directamente en el calendario.
-                            </p>
-                            <a href="https://calendar.app.google/LxL8zCdiqGJmaNNe6" target="_blank" rel="noopener noreferrer" class="w-full px-5 py-4 rounded-xl bg-terracotta-600 hover:bg-terracotta-700 text-white font-semibold text-base transition-all shadow-sm flex items-center justify-center gap-2">
-                                <i data-lucide="calendar-check" class="w-5 h-5"></i>
-                                <span>Abrir agenda</span>
-                            </a>
+                            <div class="p-4 rounded-xl border border-cream-200 bg-sage-50">
+                                <div class="text-[10px] font-bold text-sage-600 uppercase tracking-wider mb-1">Grupales (2x sem)</div>
+                                <div class="font-semibold text-espresso-900 text-sm">Grupos Reducidos</div>
+                                <p class="text-xs text-stone-500 mt-1">Cuota mensual o plan trimestral con descuento.</p>
+                            </div>
                         </div>
+                    </div>
+
+                    <div class="relative z-10 flex flex-col sm:flex-row gap-3 pt-4 border-t border-cream-100">
+                        <a href="https://wa.me/59898579839?text=Hola%20Ceci!%20Quisiera%20consultar%20los%20precios%20de%20tus%20clases%20de%20ingl%C3%A9s." target="_blank" rel="noopener noreferrer" class="flex-1 px-5 py-4 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-sm sm:text-base transition-all shadow-md flex items-center justify-center gap-2">
+                            <i data-lucide="message-circle" class="w-5 h-5"></i>
+                            <span>Consultar por WhatsApp</span>
+                        </a>
+                        <a href="mailto:ceciliaroccogr@gmail.com?subject=Consulta%20de%20precios%20-%20English%20with%20Ceci&body=Hola%20Ceci!%20Me%20gustar%C3%ADa%20consultar%20los%20precios%20y%20disponibilidad%20para%20las%20clases%20de%20ingl%C3%A9s.%20Me%20interesa%20la%20modalidad:%20" class="flex-1 px-5 py-4 rounded-2xl bg-terracotta-600 hover:bg-terracotta-700 text-white font-semibold text-sm sm:text-base transition-all shadow-md flex items-center justify-center gap-2">
+                            <i data-lucide="mail" class="w-5 h-5"></i>
+                            <span>Consultar por Email</span>
+                        </a>
                     </div>
                 </div>
             </div>
