@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Planes y Pagos | English with Ceci</title>
+    <link rel="icon" type="image/jpeg" href="logo.jpg">
+    <meta name="robots" content="noindex, nofollow">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        serif: ['"Fraunces"', 'serif'],
+                    },
+                    colors: {
+                        cream: { 50: '#FDFBF7', 100: '#F9F5EC', 200: '#F1E9D8' },
+                        espresso: { 800: '#2A211C', 900: '#1B1512' },
+                        terracotta: { 500: '#D4623F', 600: '#BE4E2B', 700: '#9E3E20' },
+                        sage: { 50: '#F2F7F4', 100: '#E1EDE6', 600: '#3D6B58', 700: '#2E5343' }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-cream-50 text-espresso-900 font-sans antialiased min-h-screen flex flex-col justify-between">
+
+    <!-- Header minimalista -->
+    <header class="border-b border-cream-200 bg-cream-50/90">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 h-20 flex items-center justify-between">
+            <a href="index.html" class="flex items-center gap-3 group">
+                <img src="logo.jpg" alt="English with Ceci" class="w-12 h-12 rounded-xl object-cover shadow-sm border border-cream-200">
+                <div>
+                    <span class="font-serif font-semibold text-lg text-espresso-900 block leading-none">English with Ceci</span>
+                    <span class="text-[11px] text-stone-500 font-medium tracking-wide uppercase">Clases de inglés online</span>
+                </div>
+            </a>
+            <a href="index.html" class="text-xs font-semibold text-stone-500 hover:text-terracotta-600 transition-colors flex items-center gap-1">
+                <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
+                <span>Volver al inicio</span>
+            </a>
+        </div>
+    </header>
+
+    <!-- Contenido principal -->
+    <main id="payment-plans" class="max-w-3xl mx-auto px-4 sm:px-6 py-12 sm:py-16 w-full space-y-6">
+
+        <div class="text-center max-w-xl mx-auto space-y-2">
+            <span class="text-terracotta-600 font-semibold text-xs sm:text-sm uppercase tracking-wider">Inscripción y aranceles</span>
+            <h1 class="font-serif text-3xl sm:text-4xl font-bold text-espresso-900">
+                Elegí tu plan y reservá tus clases
+            </h1>
+            <p class="text-stone-600 text-sm sm:text-base">
+                Seleccioná la opción que acordamos para abonar de forma segura por Mercado Pago. Una vez confirmado el pago, vas a poder agendar tus horarios.
+            </p>
+        </div>
+
+        <div class="bg-white rounded-3xl p-7 sm:p-10 border border-cream-200 shadow-sm space-y-8">
+            <!-- Paso 1: Pagar -->
+            <div>
+                <div class="flex items-center gap-3 mb-4">
+                    <span class="flex items-center justify-center w-7 h-7 rounded-full bg-terracotta-500/15 text-terracotta-700 font-bold text-sm">1</span>
+                    <h2 class="font-bold text-lg text-espresso-900">Aboná tu plan</h2>
+                </div>
+
+                <p class="text-stone-500 text-sm mb-4">Hacé clic en tu modalidad para revisar los términos de las clases y continuar a Mercado Pago:</p>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <!-- 1:1 -->
+                    <a href="https://mpago.la/16WdqM2" target="_blank" rel="noopener noreferrer" class="p-4 rounded-xl border border-cream-200 hover:border-terracotta-500 transition-colors group bg-cream-50 hover:bg-white">
+                        <div class="text-[10px] font-bold text-stone-400 uppercase tracking-wider mb-1">Clases 1:1</div>
+                        <div class="font-semibold text-espresso-900 text-sm">Clase Suelta</div>
+                        <div class="text-terracotta-600 font-bold mt-1">$750 UYU</div>
+                    </a>
+                    <a href="https://mpago.la/2RgcRPT" target="_blank" rel="noopener noreferrer" class="p-4 rounded-xl border border-cream-200 hover:border-terracotta-500 transition-colors group bg-cream-50 hover:bg-white">
+                        <div class="text-[10px] font-bold text-stone-400 uppercase tracking-wider mb-1">Clases 1:1</div>
+                        <div class="font-semibold text-espresso-900 text-sm">Pack 4 Clases</div>
+                        <div class="text-terracotta-600 font-bold mt-1">$2.800 UYU</div>
+                    </a>
+                    <a href="https://mpago.la/2mMcXeT" target="_blank" rel="noopener noreferrer" class="p-4 rounded-xl border border-cream-200 hover:border-terracotta-500 transition-colors group bg-cream-50 hover:bg-white sm:col-span-2">
+                        <div class="text-[10px] font-bold text-stone-400 uppercase tracking-wider mb-1">Clases 1:1</div>
+                        <div class="font-semibold text-espresso-900 text-sm">Pack 8 Clases</div>
+                        <div class="text-terracotta-600 font-bold mt-1">$4.500 UYU</div>
+                    </a>
+                    <!-- Grupales -->
+                    <a href="https://mpago.la/2vi2Vpg" target="_blank" rel="noopener noreferrer" class="p-4 rounded-xl border border-cream-200 hover:border-sage-600 transition-colors group bg-sage-50 hover:bg-white">
+                        <div class="text-[10px] font-bold text-sage-600 uppercase tracking-wider mb-1">Grupales (2x sem)</div>
+                        <div class="font-semibold text-espresso-900 text-sm">Cuota Mensual</div>
+                        <div class="text-sage-700 font-bold mt-1">$3.000 UYU</div>
+                    </a>
+                    <a href="https://mpago.la/2pYqANh" target="_blank" rel="noopener noreferrer" class="p-4 rounded-xl border border-cream-200 hover:border-sage-600 transition-colors group bg-sage-50 hover:bg-white">
+                        <div class="text-[10px] font-bold text-sage-600 uppercase tracking-wider mb-1">Grupales (2x sem)</div>
+                        <div class="font-semibold text-espresso-900 text-sm">Trimestre (Ahorro)</div>
+                        <div class="text-sage-700 font-bold mt-1">$8.000 UYU</div>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Paso 2: Agendar -->
+            <div class="pt-6 border-t border-cream-100">
+                <div class="flex items-center gap-3 mb-4">
+                    <span class="flex items-center justify-center w-7 h-7 rounded-full bg-terracotta-500/15 text-terracotta-700 font-bold text-sm">2</span>
+                    <h2 class="font-bold text-lg text-espresso-900">Agendá tus horarios</h2>
+                </div>
+                <p class="text-stone-600 text-sm mb-4">
+                    Al finalizar el pago vas a ser redirigido automáticamente al calendario. Si cerraste la ventana o ya abonaste, también podés entrar desde acá:
+                </p>
+                <a href="
